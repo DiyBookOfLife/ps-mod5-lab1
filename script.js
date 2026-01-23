@@ -4,7 +4,7 @@ const productPriceInput = document.getElementById("product-price");
 const addProductButton = document.getElementById("add-product");
 const cart = document.getElementById("cart");
 const totalPriceSpan = document.getElementById("total-price");
-const productQuantity = document.getElementById('product-quantity');
+const productQuantity = document.getElementById("product-quantity");
 
 let totalPrice = 0;
 
@@ -12,29 +12,41 @@ let totalPrice = 0;
 function addItemToCart() {
   let item = productNameInput.value;
   if (item === "") {
-    console.log("Please enter an item");
+    alert("Please enter an item");
   } else {
     let list = document.createElement("li");
     let removeBtn = document.createElement("button");
     let itemCount = productQuantity.value;
-    console.log(itemCount)
-    // console.log(productPriceInput.value);
-    list.innerText = item + ' ' + '$' + productPriceInput.value + ' ';
+    let totalCost = itemCount * productPriceInput.value;
+    list.dataset.price = totalCost;
+
+    updateTotalPrice(totalCost);
+    // totalPriceSpan.innerText = totalCost;
+    // console.log(totalCost);
+    // console.log(totalPriceSpan);
+    list.innerText =
+      "Product Quantity: " +
+      itemCount +
+      " Item: " +
+      item +
+      " Price: " +
+      " $" +
+      productPriceInput.value +
+      " ";
     removeBtn.innerText = "remove item";
     cart.appendChild(list);
-    cart.appendChild(itemCount);
     list.appendChild(removeBtn);
-    console.log(cart);
+
     removeBtn.addEventListener("click", removeItem);
     productNameInput.value = "";
-    itemCount.value ='';
   }
 }
 
 // Click: add item
 addProductButton.addEventListener("click", function () {
   addItemToCart();
-  productPriceInput.value = '';
+  productPriceInput.value = "";
+  productQuantity.value = "";
 });
 
 // Function to update the total price
@@ -46,8 +58,8 @@ function updateTotalPrice(amount) {
 // Function to remove an item
 function removeItem(event) {
   let item = event.target.closest("li");
-  // let price = parseFloat(item.dataset.price);
-  // updateTotalPrice(-price);
+  let price = parseFloat(item.dataset.price);
+  updateTotalPrice(-price);
   item.remove();
   // console.log(event);
 }
