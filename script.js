@@ -11,8 +11,8 @@ let totalPrice = 0;
 // Function to add item to cart
 function addItemToCart() {
   let item = productNameInput.value;
-  if (item === "") {
-    alert("Please enter an item");
+  if (item === "" || productPriceInput.value === '') {
+    alert("Please enter an item and price");
   } else {
     let list = document.createElement("li");
     let removeBtn = document.createElement("button");
