@@ -4,7 +4,6 @@ const productPriceInput = document.getElementById("product-price");
 const addProductButton = document.getElementById("add-product");
 const cart = document.getElementById("cart");
 const totalPriceSpan = document.getElementById("total-price");
-const removeProductButton = document.getElementById("removeBtn");
 
 let totalPrice = 0;
 
@@ -16,12 +15,11 @@ function addItemToCart() {
   } else {
     let list = document.createElement("li");
     let removeBtn = document.createElement("button");
-    removeBtn.id = "removeBtn";
     list.innerText = item;
     removeBtn.innerText = "remove item";
     cart.appendChild(list);
-    cart.appendChild(removeBtn);
-    console.log(cart);
+    list.appendChild(removeBtn);
+    removeBtn.addEventListener('click', removeItem);
     productNameInput.value = "";
   }
 }
@@ -39,13 +37,9 @@ function updateTotalPrice(amount) {
 
 // Function to remove an item
 function removeItem(event) {
-  const item = event.target.closest("li");
-  const price = parseFloat(item.dataset.price);
-  updateTotalPrice(-price);
+  let item = event.target.closest('li');
+  // let price = parseFloat(item.dataset.price);
+  // updateTotalPrice(-price);
   item.remove();
+  // console.log(event);
 }
-
-// Click: remove item
-removeProductButton.addEventListener("click", function () {
-  removeItem();
-});
